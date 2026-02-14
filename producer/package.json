@@ -1,0 +1,10 @@
+{
+  "name": "schema-registry-demo-producer",
+  "version": "1.0.0",
+  "description": "Kafka producer with Avro schema validation via Apicurio Registry",
+  "main": "index.js",
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "@kafkajs/confluent-schema-registry": "^3.3.0"
+  }
+}

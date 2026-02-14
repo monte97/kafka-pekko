@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "SensorReading",
+  "namespace": "demo.sensors",
+  "fields": [
+    {"name": "sensor_id", "type": "string"},
+    {"name": "timestamp", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "temperature", "type": "double"},
+    {"name": "humidity", "type": "double"},
+    {"name": "location", "type": ["null", "string"], "default": null}
+  ]
+}
