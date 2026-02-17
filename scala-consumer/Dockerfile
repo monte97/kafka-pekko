@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jdk AS build
+FROM sbtscala/scala-sbt:eclipse-temurin-17.0.15_6_1.10.11_2.13.16 AS build
 WORKDIR /app
 COPY project/build.properties project/build.properties
 COPY project/plugins.sbt project/plugins.sbt

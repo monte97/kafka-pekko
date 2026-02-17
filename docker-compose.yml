@@ -69,3 +69,26 @@ services:
     environment:
       KAFKA_BROKER: broker:29092
       SCHEMA_REGISTRY_URL: http://schema-registry:8080/apis/registry/v2
+
+  metadata-seeder:
+    build: ./pekko-patterns
+    container_name: demo-metadata-seeder
+    depends_on:
+      schema-registry:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKER: broker:29092
+      SCHEMA_REGISTRY_URL: http://schema-registry:8080/apis/registry/v2
+      MODE: seed
+    restart: "no"
+
+  pekko-patterns:
+    build: ./pekko-patterns
+    container_name: demo-pekko-patterns
+    depends_on:
+      metadata-seeder:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BROKER: broker:29092
+      SCHEMA_REGISTRY_URL: http://schema-registry:8080/apis/registry/v2
+      MODE: run

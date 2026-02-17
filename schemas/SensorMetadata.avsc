@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "SensorMetadata",
+  "namespace": "demo.metadata",
+  "fields": [
+    {"name": "sensor_id", "type": "string"},
+    {"name": "name", "type": "string"},
+    {"name": "location", "type": "string"},
+    {"name": "warning_threshold", "type": "double"}
+  ]
+}

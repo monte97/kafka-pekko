@@ -1,6 +1,6 @@
 package demo
 
-import io.apicurio.registry.serde.SerdeConfig
+import io.apicurio.registry.resolver.config.SchemaResolverConfig
 import io.apicurio.registry.serde.avro.AvroKafkaDeserializer
 import org.apache.avro.generic.GenericRecord
 import org.apache.kafka.clients.consumer.{ConsumerConfig, KafkaConsumer}
@@ -22,7 +22,7 @@ object StreamConsumer {
     props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, classOf[StringDeserializer].getName)
     props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, classOf[AvroKafkaDeserializer[_]].getName)
     props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest")
-    props.put(SerdeConfig.REGISTRY_URL, registryUrl)
+    props.put(SchemaResolverConfig.REGISTRY_URL, registryUrl)
 
     val consumer = new KafkaConsumer[String, GenericRecord](props)
     consumer.subscribe(Collections.singletonList(topic))
