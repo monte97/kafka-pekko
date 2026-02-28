@@ -10,7 +10,7 @@ import java.util.{Properties, UUID}
 
 object KafkaConfig {
   val broker: String = sys.env.getOrElse("KAFKA_BROKER", "localhost:9092")
-  val registryUrl: String = sys.env.getOrElse("SCHEMA_REGISTRY_URL", "http://localhost:8081/apis/registry/v2")
+  val registryUrl: String = sys.env.getOrElse("SCHEMA_REGISTRY_URL", "http://localhost:8081/apis/registry/v3")
 
   def producerProperties(): Properties = {
     val props = new Properties()

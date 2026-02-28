@@ -81,9 +81,11 @@ def main():
 
             message_count += 1
 
-            ts = datetime.fromtimestamp(
-                reading["timestamp"] / 1000, tz=timezone.utc
-            ).isoformat()
+            raw_ts = reading["timestamp"]
+            if isinstance(raw_ts, datetime):
+                ts = raw_ts.isoformat()
+            else:
+                ts = datetime.fromtimestamp(raw_ts / 1000, tz=timezone.utc).isoformat()
 
             print(
                 f"[consumer] #{message_count} | "

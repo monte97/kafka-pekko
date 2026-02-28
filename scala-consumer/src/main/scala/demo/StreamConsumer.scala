@@ -12,7 +12,7 @@ import java.util.{Collections, Properties, UUID}
 object StreamConsumer {
   def main(args: Array[String]): Unit = {
     val broker = sys.env.getOrElse("KAFKA_BROKER", "localhost:9092")
-    val registryUrl = sys.env.getOrElse("SCHEMA_REGISTRY_URL", "http://localhost:8081/apis/registry/v2")
+    val registryUrl = sys.env.getOrElse("SCHEMA_REGISTRY_URL", "http://localhost:8081/apis/registry/v3")
     val topic = "sensor-data"
 
     val props = new Properties()
